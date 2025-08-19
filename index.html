@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Validation Campaign Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* A slightly lighter gray */
+        }
+        .tab-active {
+            border-bottom-color: #3b82f6; /* A nice blue */
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        .tab-inactive {
+            border-bottom-color: transparent;
+            color: #6b7280; /* Gray for inactive tabs */
+        }
+        .banner-container {
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+        }
+        .form-question {
+            margin-bottom: 1.75rem;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+        }
+        .form-check-label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            color: #4b5563;
+            cursor: pointer;
+        }
+        .form-check-input {
+            margin-right: 0.75rem;
+            height: 1.1rem;
+            width: 1.1rem;
+        }
+        .form-text-input, .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            transition: border-color 0.2s;
+        }
+        .form-text-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+        .submit-btn {
+            background-color: #2563eb;
+            transition: background-color 0.2s;
+        }
+        .submit-btn:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-800">4-Week User Validation Campaign</h1>
+            <p class="text-lg text-gray-600 mt-2">Select a week to view the ad banners and user survey.</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="flex border-b-2 border-gray-200 mb-8 overflow-x-auto">
+            <button id="tab-week1" class="tab-active flex-1 text-center py-3 border-b-2 transition-colors duration-300 whitespace-nowrap px-4" onclick="showWeek('week1')">Week 1: Networking</button>
+            <button id="tab-week2" class="tab-inactive flex-1 text-center py-3 border-b-2 transition-colors duration-300 whitespace-nowrap px-4" onclick="showWeek('week2')">Week 2: Mentorship</button>
+            <button id="tab-week3" class="tab-inactive flex-1 text-center py-3 border-b-2 transition-colors duration-300 whitespace-nowrap px-4" onclick="showWeek('week3')">Week 3: Innovation</button>
+            <button id="tab-week4" class="tab-inactive flex-1 text-center py-3 border-b-2 transition-colors duration-300 whitespace-nowrap px-4" onclick="showWeek('week4')">Week 4: Community</button>
+        </div>
+
+        <!-- Content Area -->
+        <div id="content-area">
+            <!-- Week 1 Content -->
+            <div id="week1" class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-semibold text-gray-700 border-b pb-3 mb-6">Preview: Week 1 Banners</h2>
+                <div class="banner-container rounded-lg p-6 sm:p-8 flex items-center justify-center text-center min-h-[180px] relative">
+                    <p id="banner-text-week1" class="text-2xl sm:text-3xl text-gray-800 font-bold"></p>
+                    <button onclick="cycleBanner('week1')" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white rounded-full p-2 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                </div>
+                <p class="text-center text-gray-500 mt-3 text-sm">Click the arrow to preview the 5 banner ads for this week.</p>
+
+                <h2 class="text-2xl font-semibold text-gray-700 border-b pb-3 my-6">Survey: The Future of Professional Networking</h2>
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-question"><label class="form-label">1. What are the main reasons you haven’t joined more professional networks?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> I am already connected</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> I don’t know how or where to start</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> I am not aware of any platforms or communities</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> I don’t see the value in it</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> I haven’t had the time or opportunity</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">2. What challenges have you faced when trying to connect with professionals globally?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> I faced no challenges</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Lack of a central platform</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Language or cultural differences</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> I didn’t know who to reach out to</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> No relevant or active communities nearby</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">3. Why do you use social platforms?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> To find new connections and network</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> To stay connected with my family and friends</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> To find a job and/or other social opportunities</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> To stay current with trends</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> To promote my work/content</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">4. What is missing in current networking events?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> A clear purpose or theme</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Diversity in participants (age, profession, geography)</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Opportunities to meet people outside my existing circles</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Professional matchmaking or curated introductions</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Follow-up tools to stay in touch after events</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Tangible outcomes (e.g., job leads, collaborations)</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">5. What functionalities would you want on a new social platform?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> Tailored professional networking tools</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Messaging and Group Chats</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Events and Webinars</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Access to influential people in my field</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> User-friendly (Easy UI/UX)</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Strong Privacy and Safety</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">6. If there was one thing that would encourage you to join a global professional network, what would it be?</label><input type="text" placeholder="Your answer..." class="form-text-input"></div>
+                    <div class="form-question"><label class="form-label">7. What is your age group?</label><select class="form-select"><option>Under 18</option><option>18-24</option><option>25-40</option><option>41-65</option><option>66 and above</option></select></div>
+                    <div class="form-question"><label class="form-label">8. What best describes your current role?</label><select class="form-select"><option>Student</option><option>Early Career Professional (0-5 years)</option><option>Mid-Level Professional (6-15 years)</option><option>Senior professional (15-30 years)</option><option>Senior Executive / Industry Leader</option><option>Entrepreneur</option><option>Other</option></select></div>
+                    <div class="form-question"><label class="form-label">9. In which country do you currently live?</label><input type="text" placeholder="e.g. USA" class="form-text-input"></div>
+                    <div class="form-question"><label class="form-label">10. What is the most advanced degree you have earned?</label><select class="form-select"><option>High School Diploma or equivalent</option><option>Vocational / Technical training</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>Doctorate</option><option>Other</option></select></div>
+                    <button type="submit" class="submit-btn w-full sm:w-auto text-white font-bold py-3 px-8 rounded-lg">Submit Survey</button>
+                </form>
+            </div>
+
+            <!-- Week 2 Content (Initially Hidden) -->
+            <div id="week2" class="bg-white p-6 sm:p-8 rounded-xl shadow-lg" style="display: none;">
+                <h2 class="text-2xl font-semibold text-gray-700 border-b pb-3 mb-6">Preview: Week 2 Banners</h2>
+                <div class="banner-container rounded-lg p-6 sm:p-8 flex items-center justify-center text-center min-h-[180px] relative">
+                    <p id="banner-text-week2" class="text-2xl sm:text-3xl text-gray-800 font-bold"></p>
+                    <button onclick="cycleBanner('week2')" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white rounded-full p-2 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                </div>
+                 <p class="text-center text-gray-500 mt-3 text-sm">Click the arrow to preview the 5 banner ads for this week.</p>
+
+                <h2 class="text-2xl font-semibold text-gray-700 border-b pb-3 my-6">Survey: Advancing Through Mentorship and Leadership</h2>
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-question"><label class="form-label">1. Would you like to be a mentor?</label><div class="flex space-x-4"><label class="form-check-label"><input type="radio" name="mentor" class="form-check-input"> Yes</label><label class="form-check-label"><input type="radio" name="mentor" class="form-check-input"> No</label></div></div>
+                    <div class="form-question"><label class="form-label">2. Would you like to be a mentee?</label><div class="flex space-x-4"><label class="form-check-label"><input type="radio" name="mentee" class="form-check-input"> Yes</label><label class="form-check-label"><input type="radio" name="mentee" class="form-check-input"> No</label></div></div>
+                    <div class="form-question"><label class="form-label">3. What did you like the most in past mentorship programs?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> I received personalized guidance for my goals</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> I learned practical skills or knowledge</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> I gained confidence in my abilities</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> I expanded my professional or academic network</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> It led to a new job opportunity</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> I have never participated in a mentorship program</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">4. What would help you engage more in a future mentorship program?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> More structure or clear milestones</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Better mentor/mentee matching</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Engagement of high-level mentors</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Group mentorship opportunities</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Peer-to-peer mentorship</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">5. What are the biggest obstacles you face in developing as a leader?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> Lack of appropriate courses</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Price of quality courses</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Limited time due to work or family commitments</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Not knowing where to start</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Lack of networking opportunities with peers and leaders</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">6. What leadership skills would you most like to develop?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> Communication skills</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Fundraising skills</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Partnership establishment</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Leading through crises</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Burnout prevention and resilience</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">7. What is your age group?</label><select class="form-select"><option>Under 18</option><option>18-24</option><option>25-40</option><option>41-65</option><option>66 and above</option></select></div>
+                    <div class="form-question"><label class="form-label">8. What best describes your current role?</label><select class="form-select"><option>Student</option><option>Early Career Professional (0-5 years)</option><option>Mid-Level Professional (6-15 years)</option><option>Senior professional (15-30 years)</option><option>Senior Executive / Industry Leader</option><option>Entrepreneur</option><option>Other</option></select></div>
+                    <div class="form-question"><label class="form-label">9. In which country do you currently live?</label><input type="text" placeholder="e.g. USA" class="form-text-input"></div>
+                    <div class="form-question"><label class="form-label">10. What is the most advanced degree you have earned?</label><select class="form-select"><option>High School Diploma or equivalent</option><option>Vocational / Technical training</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>Doctorate</option><option>Other</option></select></div>
+                    <button type="submit" class="submit-btn w-full sm:w-auto text-white font-bold py-3 px-8 rounded-lg">Submit Survey</button>
+                </form>
+            </div>
+
+            <!-- Week 3 Content (Initially Hidden) -->
+            <div id="week3" class="bg-white p-6 sm:p-8 rounded-xl shadow-lg" style="display: none;">
+                <h2 class="text-2xl font-semibold text-gray-700 border-b pb-3 mb-6">Preview: Week 3 Banners</h2>
+                <div class="banner-container rounded-lg p-6 sm:p-8 flex items-center justify-center text-center min-h-[180px] relative">
+                    <p id="banner-text-week3" class="text-2xl sm:text-3xl text-gray-800 font-bold"></p>
+                    <button onclick="cycleBanner('week3')" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white rounded-full p-2 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                </div>
+                 <p class="text-center text-gray-500 mt-3 text-sm">Click the arrow to preview the 5 banner ads for this week.</p>
+
+                <h2 class="text-2xl font-semibold text-gray-700 border-b pb-3 my-6">Survey: Innovation, Funding, and Future Skills</h2>
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-question"><label class="form-label">1. Do you have innovative ideas and need funding to implement them?</label><div class="flex space-x-4"><label class="form-check-label"><input type="radio" name="funding" class="form-check-input"> Yes</label><label class="form-check-label"><input type="radio" name="funding" class="form-check-input"> No</label></div></div>
+                    <div class="form-question"><label class="form-label">2. What’s the biggest barrier keeping you from applying for grants?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> I do not face any barriers</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> I don’t know where to find relevant grants</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> The application process feels too overwhelming</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Lack of grant writing or proposal development skills</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Fear of rejection or not being “good enough”</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> No access to collaborative partners</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">3. Besides funding, what else would help your project succeed?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> A strong team</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Mentorship</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Better tools/resources</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> More exposure/visibility</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">4. Are you looking for ways to improve your AI skills?</label><div class="flex space-x-4"><label class="form-check-label"><input type="radio" name="ai_skills" class="form-check-input"> Yes</label><label class="form-check-label"><input type="radio" name="ai_skills" class="form-check-input"> No</label></div></div>
+                    <div class="form-question"><label class="form-label">5. What challenges are you facing in improving your knowledge of AI tools?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> I don’t face challenges — there are enough free materials</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Quality courses are too expensive</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> I don’t have enough time to commit</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> I don’t know where to start or what to learn first</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> I need mentorship or guidance to stay on track</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">6. Why do you use social platforms?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> To learn new 21st century skillsets</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> To use the digital tools/opportunities they offer</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> To find new connections and network</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> To find a job and/or other social opportunities</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">7. What is your age group?</label><select class="form-select"><option>Under 18</option><option>18-24</option><option>25-40</option><option>41-65</option><option>66 and above</option></select></div>
+                    <div class="form-question"><label class="form-label">8. What best describes your current role?</label><select class="form-select"><option>Student</option><option>Early Career Professional (0-5 years)</option><option>Mid-Level Professional (6-15 years)</option><option>Senior professional (15-30 years)</option><option>Senior Executive / Industry Leader</option><option>Entrepreneur</option><option>Other</option></select></div>
+                    <div class="form-question"><label class="form-label">9. In which country do you currently live?</label><input type="text" placeholder="e.g. USA" class="form-text-input"></div>
+                    <div class="form-question"><label class="form-label">10. What is the most advanced degree you have earned?</label><select class="form-select"><option>High School Diploma or equivalent</option><option>Vocational / Technical training</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>Doctorate</option><option>Other</option></select></div>
+                    <button type="submit" class="submit-btn w-full sm:w-auto text-white font-bold py-3 px-8 rounded-lg">Submit Survey</button>
+                </form>
+            </div>
+
+            <!-- Week 4 Content (Initially Hidden) -->
+            <div id="week4" class="bg-white p-6 sm:p-8 rounded-xl shadow-lg" style="display: none;">
+                <h2 class="text-2xl font-semibold text-gray-700 border-b pb-3 mb-6">Preview: Week 4 Banners</h2>
+                <div class="banner-container rounded-lg p-6 sm:p-8 flex items-center justify-center text-center min-h-[180px] relative">
+                    <p id="banner-text-week4" class="text-2xl sm:text-3xl text-gray-800 font-bold"></p>
+                    <button onclick="cycleBanner('week4')" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white rounded-full p-2 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                </div>
+                 <p class="text-center text-gray-500 mt-3 text-sm">Click the arrow to preview the 5 banner ads for this week.</p>
+
+                <h2 class="text-2xl font-semibold text-gray-700 border-b pb-3 my-6">Survey: Building a Global Armenian Impact Network</h2>
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-question"><label class="form-label">1. Have you ever tried to connect with Armenians for professional reasons?</label><div class="flex space-x-4"><label class="form-check-label"><input type="radio" name="connect_armenian" class="form-check-input"> Yes</label><label class="form-check-label"><input type="radio" name="connect_armenian" class="form-check-input"> No</label></div></div>
+                    <div class="form-question"><label class="form-label">2. What motivated you (or would motivate you) to participate in Armenian networks?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> To connect with my roots and identity</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> To find professional or academic mentors</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> To contribute to Armenia’s future</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> To meet other Armenians in my field or city</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> To access funding or grants</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">3. What is missing from current Armenian digital communities?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> Professional growth opportunities</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Grants and funding sources</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> AI learning materials</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Quality collaboration tools</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Support for young Armenians</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Educational events (webinars, lectures, etc.)</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">4. Have you ever tried to look for an Armenian funding opportunity?</label><div class="flex space-x-4"><label class="form-check-label"><input type="radio" name="armenian_funding" class="form-check-input"> Yes</label><label class="form-check-label"><input type="radio" name="armenian_funding" class="form-check-input"> No</label></div></div>
+                    <div class="form-question"><label class="form-label">5. What would a truly useful Armenian network look or feel like to you?</label><input type="text" placeholder="Your answer..." class="form-text-input"></div>
+                    <div class="form-question"><label class="form-label">6. Where would you use newly developed leadership skills?</label><div class="space-y-2"><label class="form-check-label"><input type="checkbox" class="form-check-input"> In my professional career</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> Within Armenian organizations or diaspora initiatives</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> To support development in Armenia</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> By mentoring other Armenians</label><label class="form-check-label"><input type="checkbox" class="form-check-input"> In entrepreneurial or startup ventures</label><input type="text" placeholder="Other (please specify)" class="form-text-input mt-2"></div></div>
+                    <div class="form-question"><label class="form-label">7. What is your age group?</label><select class="form-select"><option>Under 18</option><option>18-24</option><option>25-40</option><option>41-65</option><option>66 and above</option></select></div>
+                    <div class="form-question"><label class="form-label">8. What best describes your current role?</label><select class="form-select"><option>Student</option><option>Early Career Professional (0-5 years)</option><option>Mid-Level Professional (6-15 years)</option><option>Senior professional (15-30 years)</option><option>Senior Executive / Industry Leader</option><option>Entrepreneur</option><option>Other</option></select></div>
+                    <div class="form-question"><label class="form-label">9. Which country and city do you currently live in?</label><input type="text" placeholder="e.g. USA, Los Angeles" class="form-text-input"></div>
+                    <div class="form-question"><label class="form-label">10. On a scale of 1 to 5, how connected are you with the Armenian community?</label><select class="form-select"><option>1 (Not at all connected)</option><option>2</option><option>3 (Somewhat connected)</option><option>4</option><option>5 (Very connected)</option></select></div>
+                    <button type="submit" class="submit-btn w-full sm:w-auto text-white font-bold py-3 px-8 rounded-lg">Submit Survey</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data for banners
+        const banners = {
+            week1: [
+                "Expand your professional network?",
+                "Feel disconnected from peers?",
+                "Looking for new opportunities?",
+                "Want a better networking platform?",
+                "Is your network global enough?"
+            ],
+            week2: [
+                "Want to be a mentor?",
+                "Looking for a career mentor?",
+                "Ready to be a leader?",
+                "Need to boost your leadership skills?",
+                "Can mentorship change your career?"
+            ],
+            week3: [
+                "Need funding for your idea?",
+                "Struggling with grant applications?",
+                "Want to improve your AI skills?",
+                "Looking for quality online courses?",
+                "Are you an innovator?"
+            ],
+            week4: [
+                "Connect with Armenian peers?",
+                "Join a global Armenian network?",
+                "Mentor a young Armenian?",
+                "Want to contribute to Armenia?",
+                "Find Armenian collaborators?"
+            ]
+        };
+
+        // Keep track of the current banner index for each week
+        let currentBannerIndex = {
+            week1: 0,
+            week2: 0,
+            week3: 0,
+            week4: 0
+        };
+
+        // Function to switch between weeks
+        function showWeek(weekId) {
+            // Hide all content divs
+            document.getElementById('week1').style.display = 'none';
+            document.getElementById('week2').style.display = 'none';
+            document.getElementById('week3').style.display = 'none';
+            document.getElementById('week4').style.display = 'none';
+
+            // Deactivate all tabs
+            document.getElementById('tab-week1').classList.replace('tab-active', 'tab-inactive');
+            document.getElementById('tab-week2').classList.replace('tab-active', 'tab-inactive');
+            document.getElementById('tab-week3').classList.replace('tab-active', 'tab-inactive');
+            document.getElementById('tab-week4').classList.replace('tab-active', 'tab-inactive');
+
+            // Show the selected week's content
+            document.getElementById(weekId).style.display = 'block';
+            // Activate the selected week's tab
+            document.getElementById('tab-' + weekId).classList.replace('tab-inactive', 'tab-active');
+        }
+
+        // Function to cycle through banners for a specific week
+        function cycleBanner(weekId) {
+            currentBannerIndex[weekId]++;
+            if (currentBannerIndex[weekId] >= banners[weekId].length) {
+                currentBannerIndex[weekId] = 0; // Loop back to the start
+            }
+            const bannerTextElement = document.getElementById('banner-text-' + weekId);
+            bannerTextElement.textContent = banners[weekId][currentBannerIndex[weekId]];
+        }
+        
+        // Initialize the page on load
+        window.onload = function() {
+            // Set initial banner text for all weeks
+            document.getElementById('banner-text-week1').textContent = banners.week1[0];
+            document.getElementById('banner-text-week2').textContent = banners.week2[0];
+            document.getElementById('banner-text-week3').textContent = banners.week3[0];
+            document.getElementById('banner-text-week4').textContent = banners.week4[0];
+            
+            // Show week 1 by default
+            showWeek('week1');
+        };
+    </script>
+</body>
+</html>
